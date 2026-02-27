@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ribeiro Pichau - Hardware & Setup</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap');
+    
+    body {
+      font-family: 'Barlow', sans-serif;
+    }
+
+    /* Scrollbar geral */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121212;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ca3c3f;
+      border-radius: 4px;
+    }
+
+    /* BARRA DE CATEGORIAS: Comportamento Híbrido */
+    #nav-categorias {
+      display: flex;
+      overflow-x: auto;
+      gap: 0.5rem;
+      padding: 10px 5px;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    #nav-categorias::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Ajuste para PC */
+    @media (min-width: 768px) {
+      #nav-categorias {
+        justify-content: center;
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+    }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#ca3c3f',
+            dark: '#121212',
+            header: '#2a2a2a',
+            card: '#1e1e1e',
+            accent: '#ffffff',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-dark text-accent">
+
+  <nav class="bg-header border-b border-primary shadow-lg sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex justify-between items-center py-2">
+        <div class="flex items-center space-x-3">
+          <img src="assets/images/logo.png" class="w-20" alt="Logo Ribeiro Pichau">
+        </div>
+        <div class="hidden md:flex space-x-8">
+          <a href="#produtos" class="font-bold hover:text-primary transition">Produtos</a>
+          <a href="#contato" class="font-bold hover:text-primary transition">Contato</a>
+        </div>
+        <div class="md:hidden flex items-center">
+          <button id="btn-mobile">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="hidden bg-header border-t border-gray-700" id="menu-mobile">
+      <ul>
+        <li><a href="#produtos" class="block text-sm px-4 py-4 hover:bg-primary transition duration-300">Produtos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="bg-dark py-16">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center">
+      <div class="md:w-1/2 text-center md:text-left">
+        <h2 class="text-4xl md:text-5xl font-bold text-white mb-4 uppercase tracking-tighter">
+          O Verdadeiro Poder do <span class="text-primary">Hardware</span>
+        </h2>
+        <p class="text-xl text-gray-400 mb-8">Peças de alta performance para quem não aceita menos que o máximo.</p>
+        <a href="#produtos" class="bg-primary text-white px-8 py-4 rounded-lg font-bold hover:bg-red-700 transition shadow-lg shadow-red-900/20">VER PRODUTOS</a>
+      </div>
+      <div class="md:w-1/2 mt-12 md:mt-0">
+        <img src="assets/images/banner.png" alt="Hardware Banner" class="rounded-lg shadow-2xl border-2 border-primary/30">
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-dark" id="produtos">
+    <div class="max-w-6xl mx-auto px-4">
+      <h1 class="text-3xl font-bold text-center mb-10 text-primary uppercase tracking-widest">Catálogo</h1>
+
+      <nav id="nav-categorias" class="mb-12">
+        <button data-cat="gpu" class="flex-none px-6 py-2 rounded-md bg-primary text-white font-bold text-sm transition btn-cat">GPU</button>
+        <button data-cat="cpu" class="flex-none px-6 py-2 rounded-md bg-card text-gray-400 font-bold text-sm transition btn-cat">PROCESSADOR</button>
+        <button data-cat="ram" class="flex-none px-6 py-2 rounded-md bg-card text-gray-400 font-bold text-sm transition btn-cat">RAM</button>
+        <button data-cat="mobo" class="flex-none px-6 py-2 rounded-md bg-card text-gray-400 font-bold text-sm transition btn-cat">PLACA MÃE</button>
+        <button data-cat="ssd" class="flex-none px-6 py-2 rounded-md bg-card text-gray-400 font-bold text-sm transition btn-cat">SSDS</button>
+        <button data-cat="hd" class="flex-none px-6 py-2 rounded-md bg-card text-gray-400 font-bold text-sm transition btn-cat">HDS</button>
+        <button data-cat="gabinetes" class="flex-none px-6 py-2 rounded-md bg-card text-gray-400 font-bold text-sm transition btn-cat">GABINETES</button>
+        <button data-cat="perifericos" class="flex-none px-6 py-2 rounded-md bg-card text-gray-400 font-bold text-sm transition btn-cat">PERIFERICOS</button>
+        <button data-cat="pcs" class="flex-none px-6 py-2 rounded-md bg-card text-gray-400 font-bold text-sm transition btn-cat">PCS MONTADOS</button>
+      </nav>
+
+      <div class="max-w-4xl mx-auto">
+        
+        <div id="cat-gpu" class="categoria-conteudo space-y-4">
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">RTX 4090 Rog Strix</h3><p class="text-gray-400 text-sm">24GB GDDR6X - Top de linha.</p></div><span class="text-primary font-bold text-xl">R$ 13.500</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">RTX 4080 Super</h3><p class="text-gray-400 text-sm">16GB GDDR6X.</p></div><span class="text-primary font-bold text-xl">R$ 7.900</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">RTX 4070 Ti Super</h3><p class="text-gray-400 text-sm">16GB GDDR6X.</p></div><span class="text-primary font-bold text-xl">R$ 5.800</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">RX 7900 XTX</h3><p class="text-gray-400 text-sm">24GB AMD Radeon.</p></div><span class="text-primary font-bold text-xl">R$ 7.200</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">RX 7800 XT</h3><p class="text-gray-400 text-sm">16GB Performance.</p></div><span class="text-primary font-bold text-xl">R$ 3.850</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">RTX 4060 Ti</h3><p class="text-gray-400 text-sm">8GB Ray Tracing.</p></div><span class="text-primary font-bold text-xl">R$ 2.600</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">RTX 3060</h3><p class="text-gray-400 text-sm">12GB Custo Benefício.</p></div><span class="text-primary font-bold text-xl">R$ 1.700</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">RTX 4070 Super</h3><p class="text-gray-400 text-sm">12GB GDDR6X.</p></div><span class="text-primary font-bold text-xl">R$ 4.400</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">RX 7600</h3><p class="text-gray-400 text-sm">8GB Entrada.</p></div><span class="text-primary font-bold text-xl">R$ 1.800</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">GTX 1650</h3><p class="text-gray-400 text-sm">4GB Básica.</p></div><span class="text-primary font-bold text-xl">R$ 850</span></div>
+        </div>
+
+        <div id="cat-cpu" class="categoria-conteudo hidden space-y-4">
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Ryzen 7 7800X3D</h3><p class="text-gray-400 text-sm">Rei dos Games.</p></div><span class="text-primary font-bold text-xl">R$ 2.950</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Core i9-14900K</h3><p class="text-gray-400 text-sm">24 Cores.</p></div><span class="text-primary font-bold text-xl">R$ 3.800</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Ryzen 5 7600X</h3><p class="text-gray-400 text-sm">AM5 Performance.</p></div><span class="text-primary font-bold text-xl">R$ 1.450</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Core i5-14600K</h3><p class="text-gray-400 text-sm">14 Cores.</p></div><span class="text-primary font-bold text-xl">R$ 1.950</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Ryzen 9 7950X</h3><p class="text-gray-400 text-sm">Workstation.</p></div><span class="text-primary font-bold text-xl">R$ 3.600</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Core i7-14700K</h3><p class="text-gray-400 text-sm">20 Cores.</p></div><span class="text-primary font-bold text-xl">R$ 2.800</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Ryzen 5 5600G</h3><p class="text-gray-400 text-sm">Com Vídeo Integrado.</p></div><span class="text-primary font-bold text-xl">R$ 900</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Core i3-14100</h3><p class="text-gray-400 text-sm">Entrada.</p></div><span class="text-primary font-bold text-xl">R$ 890</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Ryzen 7 5700X</h3><p class="text-gray-400 text-sm">Sucesso AM4.</p></div><span class="text-primary font-bold text-xl">R$ 1.250</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Core i5-13400F</h3><p class="text-gray-400 text-sm">10 Cores.</p></div><span class="text-primary font-bold text-xl">R$ 1.350</span></div>
+        </div>
+
+        <div id="cat-ram" class="categoria-conteudo hidden space-y-4">
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Corsair 32GB DDR5</h3><p class="text-gray-400 text-sm">6000MHz Kit.</p></div><span class="text-primary font-bold text-xl">R$ 1.100</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Kingston 16GB DDR4</h3><p class="text-gray-400 text-sm">3200MHz Fury.</p></div><span class="text-primary font-bold text-xl">R$ 350</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">XPG 16GB RGB</h3><p class="text-gray-400 text-sm">3600MHz.</p></div><span class="text-primary font-bold text-xl">R$ 420</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">G.Skill 32GB DDR5</h3><p class="text-gray-400 text-sm">7200MHz Trident.</p></div><span class="text-primary font-bold text-xl">R$ 1.800</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Team Group 16GB</h3><p class="text-gray-400 text-sm">3200MHz.</p></div><span class="text-primary font-bold text-xl">R$ 340</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Crucial Pro 32GB</h3><p class="text-gray-400 text-sm">DDR4 Kit.</p></div><span class="text-primary font-bold text-xl">R$ 780</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Lexar 16GB DDR4</h3><p class="text-gray-400 text-sm">3600MHz Thor.</p></div><span class="text-primary font-bold text-xl">R$ 390</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Corsair Dominator</h3><p class="text-gray-400 text-sm">32GB DDR5.</p></div><span class="text-primary font-bold text-xl">R$ 1.650</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">HyperX 8GB DDR4</h3><p class="text-gray-400 text-sm">3000MHz.</p></div><span class="text-primary font-bold text-xl">R$ 220</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Asgard 32GB White</h3><p class="text-gray-400 text-sm">DDR5 RGB.</p></div><span class="text-primary font-bold text-xl">R$ 1.200</span></div>
+        </div>
+
+        <div id="cat-mobo" class="categoria-conteudo hidden space-y-4">
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Asus ROG Z790</h3><p class="text-gray-400 text-sm">LGA 1700 DDR5.</p></div><span class="text-primary font-bold text-xl">R$ 4.200</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">MSI B650 WiFi</h3><p class="text-gray-400 text-sm">AM5 Tomahawk.</p></div><span class="text-primary font-bold text-xl">R$ 1.850</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">TUF B550M-Plus</h3><p class="text-gray-400 text-sm">AM4 DDR4.</p></div><span class="text-primary font-bold text-xl">R$ 980</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Gigabyte Z790 Elite</h3><p class="text-gray-400 text-sm">DDR5 High-End.</p></div><span class="text-primary font-bold text-xl">R$ 2.400</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Steel Legend B450</h3><p class="text-gray-400 text-sm">AM4 Clássica.</p></div><span class="text-primary font-bold text-xl">R$ 650</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Gigabyte A520M</h3><p class="text-gray-400 text-sm">Entrada AM4.</p></div><span class="text-primary font-bold text-xl">R$ 450</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">MSI Z790 Edge</h3><p class="text-gray-400 text-sm">White Edition.</p></div><span class="text-primary font-bold text-xl">R$ 2.700</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Asus H610M-E</h3><p class="text-gray-400 text-sm">Entrada Intel.</p></div><span class="text-primary font-bold text-xl">R$ 620</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">ASRock X670E</h3><p class="text-gray-400 text-sm">Extremo AM5.</p></div><span class="text-primary font-bold text-xl">R$ 3.900</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Gigabyte B760M</h3><p class="text-gray-400 text-sm">Intermediária.</p></div><span class="text-primary font-bold text-xl">R$ 1.100</span></div>
+        </div>
+
+        <div id="cat-ssd" class="categoria-conteudo hidden space-y-4">
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Samsung 990 Pro 2TB</h3><p class="text-gray-400 text-sm">7450MB/s.</p></div><span class="text-primary font-bold text-xl">R$ 1.450</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Kingston NV2 1TB</h3><p class="text-gray-400 text-sm">M.2 NVMe.</p></div><span class="text-primary font-bold text-xl">R$ 450</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">XPG Blade 1TB</h3><p class="text-gray-400 text-sm">Alta Velocidade.</p></div><span class="text-primary font-bold text-xl">R$ 580</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">WD Black 1TB</h3><p class="text-gray-400 text-sm">SN850X Gamer.</p></div><span class="text-primary font-bold text-xl">R$ 890</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Crucial P3 500GB</h3><p class="text-gray-400 text-sm">NVMe Gen3.</p></div><span class="text-primary font-bold text-xl">R$ 280</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Lexar NM790 2TB</h3><p class="text-gray-400 text-sm">Ultra Gen4.</p></div><span class="text-primary font-bold text-xl">R$ 980</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Corsair MP600 1TB</h3><p class="text-gray-400 text-sm">Com Dissipador.</p></div><span class="text-primary font-bold text-xl">R$ 650</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Adata Legend 512GB</h3><p class="text-gray-400 text-sm">Entrada.</p></div><span class="text-primary font-bold text-xl">R$ 240</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">SanDisk 1TB SATA</h3><p class="text-gray-400 text-sm">SSD Plus.</p></div><span class="text-primary font-bold text-xl">R$ 390</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Sabrent Rocket 4TB</h3><p class="text-gray-400 text-sm">Extremo.</p></div><span class="text-primary font-bold text-xl">R$ 3.200</span></div>
+        </div>
+
+        <div id="cat-hd" class="categoria-conteudo hidden space-y-4">
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Seagate 2TB</h3><p class="text-gray-400 text-sm">7200 RPM.</p></div><span class="text-primary font-bold text-xl">R$ 380</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">WD Blue 1TB</h3><p class="text-gray-400 text-sm">Desktop.</p></div><span class="text-primary font-bold text-xl">R$ 310</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Seagate IronWolf 4TB</h3><p class="text-gray-400 text-sm">Para NAS.</p></div><span class="text-primary font-bold text-xl">R$ 750</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">WD Purple 4TB</h3><p class="text-gray-400 text-sm">Monitoramento.</p></div><span class="text-primary font-bold text-xl">R$ 790</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Toshiba P300 1TB</h3><p class="text-gray-400 text-sm">7200 RPM.</p></div><span class="text-primary font-bold text-xl">R$ 290</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">HD Externo 1TB</h3><p class="text-gray-400 text-sm">WD Elements.</p></div><span class="text-primary font-bold text-xl">R$ 390</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">HD Externo 2TB</h3><p class="text-gray-400 text-sm">Seagate Expansion.</p></div><span class="text-primary font-bold text-xl">R$ 520</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">WD Red Pro 8TB</h3><p class="text-gray-400 text-sm">Enterprise.</p></div><span class="text-primary font-bold text-xl">R$ 1.900</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">SkyHawk 2TB</h3><p class="text-gray-400 text-sm">Seagate DVR.</p></div><span class="text-primary font-bold text-xl">R$ 410</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Toshiba X300 4TB</h3><p class="text-gray-400 text-sm">High Capacity.</p></div><span class="text-primary font-bold text-xl">R$ 850</span></div>
+        </div>
+
+        <div id="cat-gabinetes" class="categoria-conteudo hidden space-y-4">
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Lian Li O11 Dynamic</h3><p class="text-gray-400 text-sm">Black/Glass.</p></div><span class="text-primary font-bold text-xl">R$ 1.300</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">NZXT H9 Flow</h3><p class="text-gray-400 text-sm">White Aquário.</p></div><span class="text-primary font-bold text-xl">R$ 1.150</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Corsair 4000D</h3><p class="text-gray-400 text-sm">Airflow Black.</p></div><span class="text-primary font-bold text-xl">R$ 720</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Hyte Y60</h3><p class="text-gray-400 text-sm">Red Design.</p></div><span class="text-primary font-bold text-xl">R$ 1.800</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Pichau HX700</h3><p class="text-gray-400 text-sm">Full Tower.</p></div><span class="text-primary font-bold text-xl">R$ 550</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Montech Sky Two</h3><p class="text-gray-400 text-sm">Com Fans RGB.</p></div><span class="text-primary font-bold text-xl">R$ 650</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Deepcool CH560</h3><p class="text-gray-400 text-sm">Digital Display.</p></div><span class="text-primary font-bold text-xl">R$ 790</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Cooler Master TD500</h3><p class="text-gray-400 text-sm">Mesh White.</p></div><span class="text-primary font-bold text-xl">R$ 680</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Tower 200</h3><p class="text-gray-400 text-sm">Thermaltake Mini.</p></div><span class="text-primary font-bold text-xl">R$ 890</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Redragon Superion</h3><p class="text-gray-400 text-sm">Custo Benefício.</p></div><span class="text-primary font-bold text-xl">R$ 350</span></div>
+        </div>
+
+        <div id="cat-perifericos" class="categoria-conteudo hidden space-y-4">
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Logitech G Pro X</h3><p class="text-gray-400 text-sm">Superlight 2.</p></div><span class="text-primary font-bold text-xl">R$ 850</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Corsair K100</h3><p class="text-gray-400 text-sm">Mecânico Optic.</p></div><span class="text-primary font-bold text-xl">R$ 1.600</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">HyperX Cloud II</h3><p class="text-gray-400 text-sm">Wireless Headset.</p></div><span class="text-primary font-bold text-xl">R$ 690</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Monitor 360Hz</h3><p class="text-gray-400 text-sm">Alienware 24.5.</p></div><span class="text-primary font-bold text-xl">R$ 3.800</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Razer DeathAdder V3</h3><p class="text-gray-400 text-sm">Pro Wireless.</p></div><span class="text-primary font-bold text-xl">R$ 790</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">QuadCast S</h3><p class="text-gray-400 text-sm">Microfone RGB.</p></div><span class="text-primary font-bold text-xl">R$ 950</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Huntsman V3 Pro</h3><p class="text-gray-400 text-sm">Razer Analógico.</p></div><span class="text-primary font-bold text-xl">R$ 1.400</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Noblechairs Hero</h3><p class="text-gray-400 text-sm">Black Edition.</p></div><span class="text-primary font-bold text-xl">R$ 3.400</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">Stream Deck MK.2</h3><p class="text-gray-400 text-sm">Elgato 15 Teclas.</p></div><span class="text-primary font-bold text-xl">R$ 1.100</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">SteelSeries Qck</h3><p class="text-gray-400 text-sm">XXL Mousepad.</p></div><span class="text-primary font-bold text-xl">R$ 220</span></div>
+        </div>
+
+        <div id="cat-pcs" class="categoria-conteudo hidden space-y-4">
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">PC Ultimate 4090</h3><p class="text-gray-400 text-sm">i9 + RTX 4090.</p></div><span class="text-primary font-bold text-xl">R$ 25.000</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">PC High 4070</h3><p class="text-gray-400 text-sm">R7 + RTX 4070.</p></div><span class="text-primary font-bold text-xl">R$ 10.500</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">PC Streamer Pro</h3><p class="text-gray-400 text-sm">i5 + 4060 Ti.</p></div><span class="text-primary font-bold text-xl">R$ 7.200</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">PC AMD Full</h3><p class="text-gray-400 text-sm">RX 7900 + R9.</p></div><span class="text-primary font-bold text-xl">R$ 14.000</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">PC Budget King</h3><p class="text-gray-400 text-sm">R5 + RTX 3060.</p></div><span class="text-primary font-bold text-xl">R$ 4.800</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">PC White Aesthetic</h3><p class="text-gray-400 text-sm">Tudo Branco.</p></div><span class="text-primary font-bold text-xl">R$ 9.500</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">PC Workstation</h3><p class="text-gray-400 text-sm">64GB RAM.</p></div><span class="text-primary font-bold text-xl">R$ 18.000</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">PC Office Plus</h3><p class="text-gray-400 text-sm">i5 14ª Gen.</p></div><span class="text-primary font-bold text-xl">R$ 3.200</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">PC ITX Compact</h3><p class="text-gray-400 text-sm">Mini Gamer.</p></div><span class="text-primary font-bold text-xl">R$ 8.900</span></div>
+          <div class="bg-card p-6 rounded-lg border-l-4 border-primary shadow-lg flex justify-between items-center"><div><h3 class="font-bold text-lg">PC Competitivo</h3><p class="text-gray-400 text-sm">Ideal E-Sports.</p></div><span class="text-primary font-bold text-xl">R$ 5.900</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer id="contato" class="mt-20 text-center p-12 text-sm text-gray-400 bg-black border-t border-primary">
+    <h3 class="font-bold text-2xl text-white mb-4">Ribeiro <span class="text-primary">Pichau</span></h3>
+    <p class="mb-1">Rua Prof. Toledo, 500 Centro - Sorocaba</p>
+    <p class="mb-1 text-primary">WhatsApp: (15) 98766-4321</p>
+    <p>Aberto Segunda a Sábado, das 09h às 19h</p>
+    <div class="mt-6 text-xs text-gray-600">
+      &copy; 2026 Ribeiro Pichau Hardware. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5515987664321" target="_blank" class="fixed right-6 bottom-6 hover:scale-110 transition active:scale-95 z-50">
+    <img src="assets/images/whatsapp.png" alt="WhatsApp" class="h-[60px] drop-shadow-lg">
+  </a>
+
+  <script>
+    // Menu Mobile toggle
+    const btn = document.getElementById('btn-mobile');
+    const menu = document.getElementById('menu-mobile');
+    btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+    // Lógica de Categorias
+    const botoes = document.querySelectorAll('.btn-cat');
+    const conteudos = document.querySelectorAll('.categoria-conteudo');
+
+    function mudarCategoria(cat) {
+      conteudos.forEach(div => {
+        div.id === 'cat-' + cat ? div.classList.remove('hidden') : div.classList.add('hidden');
+      });
+
+      botoes.forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('bg-primary', 'text-white');
+          btn.classList.remove('bg-card', 'text-gray-400');
+        } else {
+          btn.classList.remove('bg-primary', 'text-white');
+          btn.classList.add('bg-card', 'text-gray-400');
+        }
+      });
+    }
+
+    botoes.forEach(btn => {
+      btn.addEventListener('click', () => {
+        mudarCategoria(btn.dataset.cat);
+        // Centraliza o botão clicado no mobile suavemente
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+    });
+  </script>
+
+</body>
+</html>
